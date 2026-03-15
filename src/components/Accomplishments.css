@@ -1,0 +1,154 @@
+.accomplishments-section {
+  position: relative;
+  background-color: var(--bg-color);
+}
+
+.accomplishments-container {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 4rem;
+}
+
+@media (max-width: 900px) {
+  .accomplishments-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.ac-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.ac-column .section-title::after {
+  left: 0;
+  width: 100px;
+}
+
+.cert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.cert-card {
+  padding: 1.5rem;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.cert-issuer {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cert-icon {
+  color: var(--accent-primary);
+}
+
+.cert-date {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-secondary);
+  background: rgba(139, 92, 246, 0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.cert-items {
+  list-style: none;
+  padding-left: 2rem;
+}
+
+.cert-items li {
+  position: relative;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.cert-items li::before {
+  content: "•";
+  position: absolute;
+  left: -1rem;
+  color: var(--accent-primary);
+}
+
+.extra-card {
+  padding: 2rem;
+  border-radius: 12px;
+  margin-top: 1rem;
+}
+
+.extra-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.extra-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.extra-icon {
+  color: var(--accent-secondary);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.cert-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: var(--transition);
+  position: relative;
+  display: inline-block;
+}
+
+.cert-link:hover {
+  color: var(--accent-primary);
+}
+
+.cert-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--accent-primary);
+  transform-origin: bottom right;
+  transition: transform 0.25s ease-out;
+}
+
+.cert-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
